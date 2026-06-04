@@ -5,6 +5,7 @@ import {
   ChevronDown,
   LayoutDashboard,
   MonitorSmartphone,
+  SearchCheck,
   ShoppingBag,
   Sparkles,
 } from "lucide-react";
@@ -43,21 +44,21 @@ export default function Header() {
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-black text-slate-700 lg:flex">
-          <a href="#about" className="transition hover:text-blue-600">
+          <Link href="/#about" className="transition hover:text-blue-600">
             Giới thiệu
-          </a>
+          </Link>
 
           <div className="group relative flex h-20 items-center">
-            <a
-              href="#services"
+            <Link
+              href="/#services"
               className="flex items-center gap-1 transition hover:text-blue-600"
             >
               Dịch vụ
               <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />
-            </a>
+            </Link>
 
-            <div className="pointer-events-none absolute left-1/2 top-[70px] z-50 w-[390px] -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:top-[60px] group-hover:opacity-100">
-              <div className="rounded-[1.5rem] border border-slate-200 bg-white p-3 shadow-2xl shadow-blue-500/10">
+            <div className="pointer-events-none absolute left-1/2 top-[70px] z-50 w-[410px] -translate-x-1/2 pt-3 opacity-0 transition duration-200 group-hover:pointer-events-auto group-hover:top-[60px] group-hover:opacity-100">
+              <div className="rounded-[1.6rem] border border-slate-200 bg-white p-3 shadow-2xl shadow-blue-500/10">
                 <div className="mb-2 flex items-center gap-2 px-3 py-2">
                   <Sparkles className="h-4 w-4 text-blue-600" />
                   <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">
@@ -70,9 +71,9 @@ export default function Header() {
                     const Icon = serviceIcons[index] || Sparkles;
 
                     return (
-                      <a
+                      <Link
                         key={item.slug}
-                        href="#services"
+                        href={`/services/${item.slug}`}
                         className="group/item flex gap-4 rounded-2xl p-4 transition hover:bg-blue-50"
                       >
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/20">
@@ -87,43 +88,54 @@ export default function Header() {
                             {item.price} • {item.badge}
                           </p>
                         </div>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
 
-                <a
-                  href="#services"
-                  className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 font-black text-white transition hover:bg-blue-700"
-                >
-                  Xem bảng giá dịch vụ
-                  <ArrowRight className="h-4 w-4" />
-                </a>
+                <div className="mt-2 grid gap-2">
+                  <Link
+                    href="/services"
+                    className="flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 font-black text-white transition hover:bg-blue-700"
+                  >
+                    Xem tất cả dịch vụ
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+
+                  <Link
+                    href="/find-solution"
+                    className="flex items-center justify-center gap-2 rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 font-black text-blue-700 transition hover:bg-blue-100"
+                  >
+                    <SearchCheck className="h-4 w-4" />
+                    Tìm gói phù hợp
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
 
-          <a href="#real-projects" className="transition hover:text-blue-600">
+          <Link href="/#real-projects" className="transition hover:text-blue-600">
             Dự án đã làm
-          </a>
+          </Link>
 
-          <a href="#services" className="transition hover:text-blue-600">
+          <Link href="/#services" className="transition hover:text-blue-600">
             Bảng giá
-          </a>
+          </Link>
 
-          <a href="#process" className="transition hover:text-blue-600">
+          <Link href="/#process" className="transition hover:text-blue-600">
             Quy trình
-          </a>
+          </Link>
 
-          <a href="#contact" className="transition hover:text-blue-600">
+          <Link href="/#contact" className="transition hover:text-blue-600">
             Liên hệ
-          </a>
+          </Link>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
           <a
             href={site.zaloUrl}
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-blue-600 bg-white px-6 py-3 font-black text-blue-700 shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-600 hover:text-white"
           >
             Đăng ký tư vấn
@@ -133,6 +145,7 @@ export default function Header() {
           <a
             href={site.zaloUrl}
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 font-black text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5"
           >
             Zalo
@@ -142,7 +155,8 @@ export default function Header() {
         <a
           href={site.zaloUrl}
           target="_blank"
-          className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-3 text-sm font-black text-white shadow-lg shadow-blue-500/20 md:!hidden"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-3 text-sm font-black text-white shadow-lg shadow-blue-500/20 md:hidden"
         >
           Zalo
         </a>
