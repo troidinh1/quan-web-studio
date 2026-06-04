@@ -95,7 +95,8 @@ export const projects = [
       "Phù hợp cho shop nhỏ muốn có website riêng để khách xem sản phẩm, bảng giá và đặt hàng nhanh.",
     image: "/images/projects/long-gs-rong-nho.png",
     tags: ["E-commerce", "Rong nho", "Đặt hàng"],
-    demoUrl: "#",
+    slug: "long-gs-rong-nho",
+    demoUrl: "https://long-gs-rong-nho.vercel.app",
   },
   {
     title: "Mộc Nhiên Hotel",
@@ -105,10 +106,10 @@ export const projects = [
       "Giúp khách sạn/homestay gom thông tin phòng, giá, vị trí và CTA đặt phòng vào một trang chuyên nghiệp.",
     image: "/images/projects/moc-nhien-hotel.png",
     tags: ["Hotel", "Booking", "Zalo"],
-    demoUrl: "#",
+    slug: "moc-nhien-hotel",
+    demoUrl: "https://moc-nhien-hotel.vercel.app",
   },
 ];
-
 export const process = [
   {
     step: "01",
