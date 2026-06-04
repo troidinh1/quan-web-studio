@@ -13,9 +13,9 @@ export default function Footer() {
           <a href="#problems" className="hover:text-blue-600">
             Vấn đề
           </a>
-          <a href="#solutions" className="hover:text-blue-600">
-            Giải pháp
-          </a>
+          <a href="#services" className="hover:text-blue-600">
+  Dịch vụ
+</a>
           <a href="#real-projects" className="hover:text-blue-600">
             Dự án
           </a>

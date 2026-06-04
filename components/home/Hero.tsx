@@ -1,64 +1,72 @@
+import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
   CheckCircle2,
-  LayoutDashboard,
+  ExternalLink,
   MessageCircle,
-  MousePointerClick,
   Sparkles,
-  Zap,
 } from "lucide-react";
-import { site } from "@/data/home";
+import { projects, site } from "@/data/home";
+
+const trustItems = [
+  "Giao diện sáng, dễ nhìn",
+  "Tối ưu mobile",
+  "Có Zalo / Form",
+  "Có thể thêm admin",
+];
 
 export default function Hero() {
+  const firstProject = projects[0];
+  const secondProject = projects[1];
+
   return (
-    <section className="relative isolate overflow-hidden border-b border-slate-200 bg-white">
-      <div className="absolute inset-0 hero-grid opacity-80" />
-      <div className="absolute left-0 top-0 -z-10 h-[520px] w-[520px] rounded-full bg-blue-200/40 blur-3xl" />
-      <div className="absolute right-0 top-12 -z-10 h-[520px] w-[520px] rounded-full bg-violet-200/40 blur-3xl" />
+    <section
+      id="about"
+      className="relative isolate overflow-hidden border-b border-blue-100 bg-[linear-gradient(135deg,#e2f5ff_0%,#f6fbff_45%,#ffffff_100%)]"
+    >
+      <div className="absolute left-[-180px] top-[-160px] h-[620px] w-[620px] rounded-full bg-sky-300/40 blur-3xl" />
+      <div className="absolute right-[-180px] top-[100px] h-[560px] w-[560px] rounded-full bg-blue-300/25 blur-3xl" />
+      <div className="absolute bottom-[-360px] left-[4%] h-[850px] w-[850px] rounded-full border border-blue-100/80" />
 
-      <div className="container-page relative grid min-h-[calc(100vh-80px)] items-center gap-14 py-16 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
-        <div className="max-w-3xl">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 text-sm font-black text-blue-700 shadow-sm backdrop-blur">
-            <Sparkles className="h-4 w-4" />
-            Website portfolio cho chủ kinh doanh nhỏ
-          </div>
+      <div className="container-page relative grid min-h-[calc(100vh-80px)] items-center gap-14 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
+        <div className="relative z-10">
+          <p className="mb-5 text-sm font-black uppercase tracking-[0.24em] text-blue-700">
+            // Quân Web Studio
+          </p>
 
-          <h1 className="text-[3rem] font-black leading-[1.02] tracking-[-0.05em] text-slate-950 md:text-[4.7rem]">
-            Thiết kế website giúp{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-600 bg-clip-text text-transparent">
-              khách tin và liên hệ nhanh hơn.
-            </span>
+          <h1 className="max-w-3xl text-[2.8rem] font-black leading-[1.04] tracking-[-0.045em] text-slate-950 md:text-[4.4rem] xl:text-[4.9rem]">
+            Website đẹp,
+            <br />
+            rõ thông tin,
+            <br />
+            <span className="text-blue-600">dễ chốt khách.</span>
           </h1>
 
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-600">
-            Xây dựng website / landing page cho shop, khách sạn, homestay, cafe,
-            spa và dịch vụ địa phương. Giao diện đẹp, nội dung rõ, có Zalo,
-            Google Map, form đặt hàng / đặt phòng và có thể nâng cấp admin.
+          <p className="mt-7 max-w-xl text-lg leading-8 text-slate-700">
+            Thiết kế website / landing page cho shop, khách sạn, homestay, cafe
+            và dịch vụ địa phương. Tập trung vào giao diện đẹp, CTA rõ và khách
+            dễ liên hệ.
           </p>
 
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <a href="#real-projects" className="btn-primary">
-              Xem portfolio
+            <a href={site.zaloUrl} target="_blank" className="btn-primary">
+              Đăng ký tư vấn
               <ArrowRight className="h-5 w-5" />
             </a>
 
-            <a href={site.zaloUrl} target="_blank" className="btn-secondary">
-              <MessageCircle className="h-5 w-5" />
-              Tư vấn miễn phí
-            </a>
+            <Link href="/projects" className="btn-secondary">
+              Xem dự án đã làm
+              <ExternalLink className="h-5 w-5" />
+            </Link>
           </div>
 
-          <div className="mt-9 grid max-w-2xl gap-3 sm:grid-cols-2">
-            {[
-              "Demo theo ngành thật",
-              "Tối ưu khách dễ liên hệ",
-              "Có thể mở rộng admin",
-              "Phù hợp shop, hotel, homestay",
-            ].map((item) => (
+          <div className="mt-9 grid max-w-xl gap-3 sm:grid-cols-2">
+            {trustItems.map((item) => (
               <div
                 key={item}
-                className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm"
+                className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white/80 px-4 py-4 shadow-sm backdrop-blur"
               >
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <CheckCircle2 className="h-5 w-5" />
@@ -69,106 +77,112 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="absolute -left-6 top-12 z-10 hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl shadow-blue-500/10 md:block">
+        <div className="relative z-10">
+          <div className="absolute -left-5 top-10 z-10 hidden rounded-3xl border border-blue-100 bg-white/95 p-4 shadow-2xl shadow-blue-500/10 backdrop-blur md:block">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
                 <BadgeCheck className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-sm font-black text-slate-950">Demo trước</p>
+                <p className="text-sm font-black text-slate-950">Demo thật</p>
                 <p className="text-xs font-bold text-slate-500">
-                  Theo ngành thật
+                  Có thể gửi khách xem ngay
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="relative rounded-[2.5rem] border border-slate-200 bg-white/75 p-4 shadow-[0_30px_100px_rgba(15,23,42,0.13)] backdrop-blur-xl">
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white">
-              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-3 w-3 rounded-full bg-red-400" />
-                  <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                  <span className="h-3 w-3 rounded-full bg-green-400" />
-                </div>
-
-                <div className="rounded-full bg-white px-4 py-1.5 text-xs font-black text-slate-500 shadow-sm">
-                  quanweb.studio
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-blue-50 via-white to-violet-50 p-6">
-                <div className="rounded-[1.6rem] bg-slate-950 p-6 text-white shadow-2xl shadow-slate-900/20">
-                  <div className="mb-4 flex items-center gap-2">
-                    <LayoutDashboard className="h-5 w-5 text-blue-300" />
-                    <p className="text-sm font-black text-blue-200">
-                      Web Studio System
-                    </p>
-                  </div>
-
-                  <h3 className="max-w-md text-3xl font-black leading-tight">
-                    Landing page bán hàng & đặt phòng chuyên nghiệp
-                  </h3>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {["Zalo", "Google Map", "Booking", "Admin"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="mt-5 grid gap-4 md:grid-cols-3">
-                  {[
-                    ["Website bán hàng", "Sản phẩm, bảng giá, form đặt hàng."],
-                    ["Hotel / Homestay", "Phòng, giá, bản đồ, Zalo."],
-                    ["Landing Page Ads", "CTA rõ để chạy quảng cáo."],
-                  ].map(([title, desc]) => (
-                    <div
-                      key={title}
-                      className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10"
-                    >
-                      <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                        <Zap className="h-7 w-7" />
-                      </div>
-
-                      <p className="font-black leading-tight text-slate-950">
-                        {title}
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-slate-500">
-                        {desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 rounded-3xl bg-gradient-to-r from-blue-600 to-violet-600 p-6 text-white shadow-xl shadow-blue-500/20">
-                  <p className="text-sm font-bold text-blue-100">CTA chính</p>
-                  <p className="mt-2 text-2xl font-black leading-tight">
-                    Nhắn Zalo để xem demo phù hợp
-                  </p>
-                  <div className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-black text-blue-700">
-                    {site.phone}
-                  </div>
-                </div>
-              </div>
+          <div className="absolute -right-4 -top-5 hidden rounded-full bg-blue-600 px-5 py-3 text-sm font-black text-white shadow-xl shadow-blue-500/20 md:block">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4" />
+              Portfolio thật
             </div>
           </div>
 
-          <div className="absolute -bottom-6 left-10 z-10 hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl shadow-violet-500/10 md:block">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white">
-              <MousePointerClick className="h-5 w-5" />
+          <div className="relative overflow-hidden rounded-[2.2rem] border-[3px] border-blue-600 bg-white p-4 shadow-2xl shadow-blue-500/20">
+            <div className="mb-4 flex items-center justify-between rounded-[1.4rem] bg-white px-4 py-3 shadow-sm">
+              <div className="flex items-center gap-2">
+                <span className="h-3 w-3 rounded-full bg-red-400" />
+                <span className="h-3 w-3 rounded-full bg-yellow-400" />
+                <span className="h-3 w-3 rounded-full bg-green-400" />
+              </div>
+
+              <span className="rounded-full bg-blue-50 px-4 py-1.5 text-xs font-black text-blue-700">
+                quanweb.studio
+              </span>
             </div>
-            <p className="text-sm font-bold text-slate-500">Khách gửi nhu cầu</p>
-            <p className="mt-1 text-2xl font-black text-slate-950">Form Lead</p>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <ProjectPreview
+                title={firstProject?.title || "Website bán hàng"}
+                image={
+                  firstProject?.image || "/images/projects/long-gs-rong-nho.png"
+                }
+                href={firstProject?.demoUrl || "#"}
+              />
+
+              <ProjectPreview
+                title={secondProject?.title || "Website khách sạn"}
+                image={
+                  secondProject?.image || "/images/projects/moc-nhien-hotel.png"
+                }
+                href={secondProject?.demoUrl || "#"}
+              />
+            </div>
+          </div>
+
+          <div className="absolute -bottom-8 right-8 hidden rounded-3xl bg-white p-5 shadow-2xl shadow-blue-500/10 md:block">
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white">
+                <MessageCircle className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-500">
+                  Tư vấn nhanh
+                </p>
+                <p className="text-2xl font-black text-slate-950">
+                  {site.phone}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectPreview({
+  title,
+  image,
+  href,
+}: {
+  title: string;
+  image: string;
+  href: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group overflow-hidden rounded-[1.3rem] border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+    >
+      <div className="relative aspect-[4/3] bg-white">
+        <Image
+          src={image}
+          alt={title}
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 30vw"
+          className="object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-3 p-4">
+        <p className="font-black leading-tight text-slate-950">{title}</p>
+        <ArrowRight className="h-5 w-5 shrink-0 text-blue-600" />
+      </div>
+    </a>
   );
 }

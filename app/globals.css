@@ -109,4 +109,124 @@ img {
     width: 100%;
     padding: 14px 20px;
   }
+
+  h1,
+  h2,
+  h3 {
+    word-break: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-page {
+    width: min(100% - 22px, 1200px);
+  }
+}
+@media (min-width: 768px) {
+  .md\:hidden {
+    display: none !important;
+  }
+}
+
+
+/* =========================
+   QUAN WEB STUDIO SECTION TONES
+========================= */
+
+.section-hero {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.28), transparent 360px),
+    radial-gradient(circle at 100% 20%, rgba(37, 99, 235, 0.14), transparent 420px),
+    linear-gradient(135deg, #e2f5ff 0%, #f6fbff 46%, #ffffff 100%);
+}
+
+.section-problems {
+  background:
+    radial-gradient(circle at left 18%, rgba(37, 99, 235, 0.12), transparent 360px),
+    linear-gradient(180deg, #ffffff 0%, #f1f8ff 48%, #ffffff 100%);
+}
+
+.section-solutions {
+  background:
+    radial-gradient(circle at right 15%, rgba(14, 165, 233, 0.14), transparent 380px),
+    linear-gradient(180deg, #f6fbff 0%, #ffffff 48%, #eef7ff 100%);
+}
+
+.section-industries {
+  background:
+    radial-gradient(circle at left bottom, rgba(56, 189, 248, 0.12), transparent 360px),
+    #ffffff;
+}
+
+.section-portfolio {
+  background:
+    radial-gradient(circle at left 10%, rgba(37, 99, 235, 0.14), transparent 420px),
+    radial-gradient(circle at right bottom, rgba(14, 165, 233, 0.14), transparent 420px),
+    linear-gradient(180deg, #ffffff 0%, #eef7ff 50%, #ffffff 100%);
+}
+
+.section-pricing {
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 420px),
+    radial-gradient(circle at bottom right, rgba(124, 58, 237, 0.15), transparent 420px),
+    linear-gradient(180deg, #f8fbff 0%, #edf5ff 48%, #ffffff 100%);
+}
+
+.section-process {
+  background:
+    radial-gradient(circle at right top, rgba(37, 99, 235, 0.1), transparent 360px),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 52%, #ffffff 100%);
+}
+
+.section-navy {
+  background:
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.35), transparent 360px),
+    radial-gradient(circle at bottom left, rgba(14, 165, 233, 0.22), transparent 360px),
+    #0f172a;
+}
+
+.section-final-cta {
+  background:
+    radial-gradient(circle at top right, rgba(96, 165, 250, 0.38), transparent 380px),
+    radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.28), transparent 420px),
+    linear-gradient(135deg, #0f172a 0%, #111827 48%, #172554 100%);
+}
+
+.section-divider {
+  position: relative;
+}
+
+.section-divider::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(37, 99, 235, 0.18),
+    transparent
+  );
+}
+
+/* =========================
+   PROCESS TIMELINE ANIMATION
+========================= */
+@keyframes qws-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.qws-process-line {
+  stroke-dasharray: 10 12;
+  animation: qws-dash-flow 2.6s linear infinite;
+}
+
+.qws-process-line-glow {
+  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.28));
 }

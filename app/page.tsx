@@ -10,7 +10,7 @@ import Commitments from "@/components/home/Commitments";
 import FAQ from "@/components/home/FAQ";
 import FinalCTA from "@/components/home/FinalCTA";
 import Footer from "@/components/home/Footer";
-
+import FloatingContact from "@/components/home/FloatingContact";
 export default function Home() {
   return (
     <>
@@ -28,6 +28,7 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
+      <FloatingContact />
     </>
   );
 }
