@@ -8,29 +8,7 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { siteConfig } from "@/data/site";
-
-const trustItems = [
-  "Demo theo ngành thật",
-  "Tối ưu khách dễ liên hệ",
-  "Có thể mở rộng admin",
-  "Phù hợp shop, hotel, homestay",
-];
-
-const mockupCards = [
-  {
-    title: "Website bán hàng",
-    desc: "Sản phẩm, bảng giá, form đặt hàng.",
-  },
-  {
-    title: "Hotel / Homestay",
-    desc: "Phòng, giá, bản đồ, Zalo.",
-  },
-  {
-    title: "Landing Page Ads",
-    desc: "CTA rõ để chạy quảng cáo.",
-  },
-];
+import { site } from "@/data/home";
 
 export default function Hero() {
   return (
@@ -39,14 +17,14 @@ export default function Hero() {
       <div className="absolute left-0 top-0 -z-10 h-[520px] w-[520px] rounded-full bg-blue-200/40 blur-3xl" />
       <div className="absolute right-0 top-12 -z-10 h-[520px] w-[520px] rounded-full bg-violet-200/40 blur-3xl" />
 
-      <div className="container-page relative grid min-h-[calc(100vh-80px)] items-center gap-14 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
+      <div className="container-page relative grid min-h-[calc(100vh-80px)] items-center gap-14 py-16 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
         <div className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 text-sm font-black text-blue-700 shadow-sm backdrop-blur">
             <Sparkles className="h-4 w-4" />
-            Portfolio chính thức của Quân Web Studio
+            Website portfolio cho chủ kinh doanh nhỏ
           </div>
 
-          <h1 className="text-[3rem] font-black leading-[1.02] tracking-[-0.05em] text-slate-950 md:text-[4.8rem]">
+          <h1 className="text-[3rem] font-black leading-[1.02] tracking-[-0.05em] text-slate-950 md:text-[4.7rem]">
             Thiết kế website giúp{" "}
             <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-600 bg-clip-text text-transparent">
               khách tin và liên hệ nhanh hơn.
@@ -65,14 +43,19 @@ export default function Hero() {
               <ArrowRight className="h-5 w-5" />
             </a>
 
-            <a href={siteConfig.zaloUrl} target="_blank" className="btn-secondary">
+            <a href={site.zaloUrl} target="_blank" className="btn-secondary">
               <MessageCircle className="h-5 w-5" />
               Tư vấn miễn phí
             </a>
           </div>
 
           <div className="mt-9 grid max-w-2xl gap-3 sm:grid-cols-2">
-            {trustItems.map((item) => (
+            {[
+              "Demo theo ngành thật",
+              "Tối ưu khách dễ liên hệ",
+              "Có thể mở rộng admin",
+              "Phù hợp shop, hotel, homestay",
+            ].map((item) => (
               <div
                 key={item}
                 className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-sm"
@@ -99,14 +82,6 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-          </div>
-
-          <div className="absolute -bottom-6 left-10 z-10 hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl shadow-violet-500/10 md:block">
-            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white">
-              <MousePointerClick className="h-5 w-5" />
-            </div>
-            <p className="text-sm font-bold text-slate-500">Khách gửi nhu cầu</p>
-            <p className="mt-1 text-2xl font-black text-slate-950">Form Lead</p>
           </div>
 
           <div className="relative rounded-[2.5rem] border border-slate-200 bg-white/75 p-4 shadow-[0_30px_100px_rgba(15,23,42,0.13)] backdrop-blur-xl">
@@ -149,9 +124,13 @@ export default function Hero() {
                 </div>
 
                 <div className="mt-5 grid gap-4 md:grid-cols-3">
-                  {mockupCards.map((card) => (
+                  {[
+                    ["Website bán hàng", "Sản phẩm, bảng giá, form đặt hàng."],
+                    ["Hotel / Homestay", "Phòng, giá, bản đồ, Zalo."],
+                    ["Landing Page Ads", "CTA rõ để chạy quảng cáo."],
+                  ].map(([title, desc]) => (
                     <div
-                      key={card.title}
+                      key={title}
                       className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/10"
                     >
                       <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
@@ -159,10 +138,10 @@ export default function Hero() {
                       </div>
 
                       <p className="font-black leading-tight text-slate-950">
-                        {card.title}
+                        {title}
                       </p>
                       <p className="mt-2 text-sm leading-6 text-slate-500">
-                        {card.desc}
+                        {desc}
                       </p>
                     </div>
                   ))}
@@ -174,14 +153,20 @@ export default function Hero() {
                     Nhắn Zalo để xem demo phù hợp
                   </p>
                   <div className="mt-5 inline-flex rounded-full bg-white px-4 py-2 text-sm font-black text-blue-700">
-                    {siteConfig.phone}
+                    {site.phone}
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="absolute inset-x-10 -bottom-8 -z-10 h-16 rounded-full bg-blue-500/20 blur-3xl" />
+          <div className="absolute -bottom-6 left-10 z-10 hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl shadow-violet-500/10 md:block">
+            <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white">
+              <MousePointerClick className="h-5 w-5" />
+            </div>
+            <p className="text-sm font-bold text-slate-500">Khách gửi nhu cầu</p>
+            <p className="mt-1 text-2xl font-black text-slate-950">Form Lead</p>
+          </div>
         </div>
       </div>
     </section>

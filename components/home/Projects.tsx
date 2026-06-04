@@ -5,45 +5,37 @@ import {
   ExternalLink,
   MonitorSmartphone,
 } from "lucide-react";
-import { realProjects } from "@/data/site";
+import { projects } from "@/data/home";
+import SectionIntro from "./SectionIntro";
 
-export default function RealProjectShowcase() {
+export default function Projects() {
   return (
     <section
       id="real-projects"
       className="relative overflow-hidden bg-gradient-to-b from-blue-50/70 via-white to-white py-24"
     >
-      <div className="container-page">
-        <div className="mb-14 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <p className="mb-4 text-sm font-black uppercase tracking-[0.32em] text-blue-600">
-              Preview dự án thật
-            </p>
+      <div className="absolute left-0 top-20 h-80 w-80 rounded-full bg-blue-200/30 blur-3xl" />
+      <div className="absolute bottom-20 right-0 h-80 w-80 rounded-full bg-violet-200/30 blur-3xl" />
 
-            <h2 className="text-4xl font-black leading-tight tracking-tight text-slate-950 md:text-5xl">
-              Dự án thật để khách xem trước khi quyết định liên hệ.
-            </h2>
-          </div>
+      <div className="container-page relative">
+        <SectionIntro
+          eyebrow="Dự án thật"
+          title="Portfolio giúp khách thấy năng lực trước khi quyết định liên hệ."
+          desc="Các dự án được trình bày như case study ngắn, giúp khách hiểu loại website, giao diện và giá trị khi áp dụng vào mô hình kinh doanh của họ."
+        />
 
-          <p className="max-w-2xl text-lg leading-8 text-slate-600 lg:ml-auto">
-            Portfolio không chỉ để trưng bày. Mỗi dự án được trình bày như một
-            case study ngắn, giúp khách hiểu năng lực, loại website và giá trị
-            khi áp dụng vào mô hình kinh doanh của họ.
-          </p>
-        </div>
-
-        <div className="space-y-12">
-          {realProjects.map((project, index) => (
+        <div className="grid gap-8">
+          {projects.map((project, index) => (
             <article
               key={project.title}
-              className="overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.08)]"
+              className="group overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white shadow-[0_24px_80px_rgba(15,23,42,0.08)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_32px_100px_rgba(37,99,235,0.14)]"
             >
               <div
-                className={`grid lg:grid-cols-[1.05fr_0.95fr] ${
+                className={`grid lg:grid-cols-[1.08fr_0.92fr] ${
                   index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
                 }`}
               >
-                <div className="relative bg-gradient-to-br from-blue-100 via-white to-violet-100 p-6 md:p-8">
+                <div className="relative bg-gradient-to-br from-blue-100 via-white to-violet-100 p-5 md:p-8">
                   <div className="overflow-hidden rounded-[2rem] border border-white bg-white shadow-2xl shadow-blue-500/10">
                     <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-4">
                       <div className="flex items-center gap-2">
@@ -62,13 +54,14 @@ export default function RealProjectShowcase() {
                         src={project.image}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 1024px) 100vw, 55vw"
-                        className="object-cover object-top"
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+                        priority={index === 0}
                       />
                     </div>
                   </div>
 
-                  <div className="absolute bottom-10 left-10 rounded-2xl bg-white px-4 py-3 shadow-xl">
+                  <div className="absolute bottom-9 left-9 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-slate-900/10">
                     <div className="flex items-center gap-2">
                       <MonitorSmartphone className="h-5 w-5 text-blue-600" />
                       <p className="text-sm font-black text-slate-800">
@@ -78,7 +71,7 @@ export default function RealProjectShowcase() {
                   </div>
                 </div>
 
-                <div className="flex flex-col justify-center p-8 md:p-10 lg:p-12">
+                <div className="flex flex-col justify-center p-7 md:p-10 lg:p-12">
                   <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-black text-blue-700">
                     <BadgeCheck className="h-4 w-4" />
                     {project.category}
@@ -89,7 +82,7 @@ export default function RealProjectShowcase() {
                   </h3>
 
                   <p className="mt-5 text-lg leading-8 text-slate-600">
-                    {project.description}
+                    {project.desc}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-2">
@@ -108,7 +101,7 @@ export default function RealProjectShowcase() {
                       Giá trị khi đi chào khách
                     </p>
                     <p className="mt-2 leading-7 text-slate-700">
-                      {project.result}
+                      {project.value}
                     </p>
                   </div>
 

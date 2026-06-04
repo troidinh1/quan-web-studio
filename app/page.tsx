@@ -1,13 +1,15 @@
-import Header from "@/components/site/Header";
-import Hero from "@/components/site/Hero";
-import Industries from "@/components/site/Industries";
-import Services from "@/components/site/Services";
-import RealProjectShowcase from "@/components/site/RealProjectShowcase";
-import SolutionFinderPreview from "@/components/site/SolutionFinderPreview";
-import Process from "@/components/site/Process";
-import Pricing from "@/components/site/Pricing";
-import ContactCTA from "@/components/site/ContactCTA";
-import Footer from "@/components/site/Footer";
+import Header from "@/components/home/Header";
+import Hero from "@/components/home/Hero";
+import Problems from "@/components/home/Problems";
+import Solutions from "@/components/home/Solutions";
+import Industries from "@/components/home/Industries";
+import Projects from "@/components/home/Projects";
+import Process from "@/components/home/Process";
+import Pricing from "@/components/home/Pricing";
+import Commitments from "@/components/home/Commitments";
+import FAQ from "@/components/home/FAQ";
+import FinalCTA from "@/components/home/FinalCTA";
+import Footer from "@/components/home/Footer";
 
 export default function Home() {
   return (
@@ -15,13 +17,15 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Problems />
+        <Solutions />
         <Industries />
-        <Services />
-        <RealProjectShowcase />
-        <SolutionFinderPreview />
+        <Projects />
         <Process />
         <Pricing />
-        <ContactCTA />
+        <Commitments />
+        <FAQ />
+        <FinalCTA />
       </main>
       <Footer />
     </>
