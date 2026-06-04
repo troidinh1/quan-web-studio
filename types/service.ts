@@ -13,6 +13,6 @@ export type Service = {
   process: string[];
   startingPrice: string;
   timeline: string;
-  image?: string;
+  image: string;
   isFeatured: boolean;
 };
